@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Калькулятор доставки</title>
+</head>
+<body>
+  <h1>Расчет стоимости доставки</h1>
+  <label>Сумма заказа: <input type="number" id="order-amount" value="0"></label><br><br>
+  <label>Зона доставки:
+    <select id="zone">
+      <option value="city">Город (city)</option>
+      <option value="region">Регион (region)</option>
+      <option value="remote">Отдаленный район (remote)</option>
+    </select>
+  </label><br><br>
+  <label><input type="checkbox" id="express"> Экспресс-доставка (+500)</label><br><br>
+  <button id="calc-btn" onclick="calculate()">Рассчитать</button>
+  <p id="result"></p>
+
+  <script>
+    function calculate() {
+      const value = parseFloat(document.getElementById('order-amount').value);
+      const zone = document.getElementById('zone').value;
+      const isExpress = document.getElementById('express').checked;
+      const resultEl = document.getElementById('result');
+
+      if (isNaN(value) || value <= 0) {
+        resultEl.textContent = 'Ошибка: некорректная сумма';
+        return;
+      }
+
+      let cost = 0;
+      if (zone === 'city') {
+        cost = (value >= 10000) ? 0 : 500;
+      } else if (zone === 'region') {
+        cost = (value >= 10000) ? 0 : 1000;
+      } else if (zone === 'remote') {
+        cost = 2000;
+      }
+
+      if (isExpress) {
+        cost += 500;
+      }
+
+      resultEl.textContent = `Стоимость доставки: ${cost}`;
+    }
+  </script>
+</body>
+</html>
