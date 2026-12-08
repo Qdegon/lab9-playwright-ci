@@ -32,9 +32,9 @@
 
       let cost = 0;
       if (zone === 'city') {
-        cost = (value >= 10000) ? 0 : 500;
+        cost = (value > 10000) ? 0 : 500;
       } else if (zone === 'region') {
-        cost = (value >= 10000) ? 0 : 1000;
+        cost = (value > 10000) ? 0 : 1000;
       } else if (zone === 'remote') {
         cost = 2000;
       }
